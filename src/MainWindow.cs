@@ -423,6 +423,8 @@ namespace LightPPT
             tools.Children.Add(audio);
             Button chart = MakeInsertButton("chart", "图表", "插入可编辑图表（柱状 / 条形 / 折线 / 饼图）", delegate { ChooseAndInsertChart(); });
             tools.Children.Add(chart);
+            Button templates = MakeInsertButton("template", "模板", "打开模板中心，创建一套可编辑演示文稿", delegate { OpenTemplateCenter(); });
+            tools.Children.Add(templates);
 
             Grid.SetColumn(tools, 0);
             grid.Children.Add(tools);

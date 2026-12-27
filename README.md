@@ -1,14 +1,13 @@
-# 轻PPT 2.2 · 轻量演示文稿编辑器
-
-> 本文件是发布包内的说明；LightPPT.exe、示例文件与截图都在本目录。源码仓库版说明见项目根目录 README.md。
+# 轻PPT 2.3 · 轻量演示文稿编辑器
 
 ![轻PPT 主界面](docs/screenshot-main.png)
 
-**轻PPT** 是一个原生 Windows 桌面 PPT 编辑器：单文件 EXE、无安装步骤，体积约 340 KB，支持打开和保存标准 `.pptx` 文件。2.0 版本加入了**进入 / 强调 / 退出动画、页面特效（满屏烟花、彩纸雨）、视频与音频、可编辑图表**；**2.1 版本把对象动画、页面特效和音视频写入 PowerPoint / WPS 原生可播放结构；2.2 版本进一步加入 WPS / PowerPoint 原生动画、页面切换、动作路径和媒体的反向导入，并在 WPS 重新保存后恢复轻PPT自己的图表、页面特效与动画数据**。
+**轻PPT** 是一个原生 Windows 桌面 PPT 编辑器：单文件 EXE、无安装步骤，体积约 345 KB，支持打开和保存标准 `.pptx` 文件。2.0 版本加入了**进入 / 强调 / 退出动画、页面特效（满屏烟花、彩纸雨）、视频与音频、可编辑图表**；**2.1 版本把对象动画、页面特效和音视频写入 PowerPoint / WPS 原生可播放结构；2.2 版本进一步加入 WPS / PowerPoint 原生动画、页面切换、动作路径和媒体的反向导入，并在 WPS 重新保存后恢复轻PPT自己的图表、页面特效与动画数据；2.3 版本加入模板中心，内置 6 套主题、每套 5 张可编辑幻灯片**。
 
 ## 直接运行
 
-- 可执行文件：[`LightPPT.exe`](LightPPT.exe)
+- 可执行文件：[`dist/LightPPT.exe`](dist/LightPPT.exe)
+- 发布压缩包：[`dist/LightPPT-v2.3.0.zip`](dist/LightPPT-v2.3.0.zip)
 - 系统要求：Windows 10 / 11（x86 或 x64），.NET Framework 4.8（Windows 10 1903+ 和 Windows 11 通常已自带）。
 - 单文件运行，不需要安装，不附带 DLL，也不需要联网。
 - 双击运行；也可以把 `.pptx`、图片、视频或音频拖进窗口；或在命令行执行 `LightPPT.exe "文件.pptx"`。
@@ -28,13 +27,22 @@
 2. 右键 `LightPPT.exe` → **属性** → 勾选底部的**解除锁定** → 确定。
 3. 双击运行。如果仍出现 SmartScreen，点击**更多信息 → 仍要运行**。
 
-也可以直接双击随包的 `解除锁定并启动.cmd`，它会尝试移除本目录文件的 Internet 锁定标记后启动程序。**不要**为了运行本程序关闭 Windows 安全中心或整个 SmartScreen；不建议在无法确认文件来源的情况下继续。详细说明见 `解除SmartScreen提示.txt`。
+也可以直接双击随包的 `解除锁定并启动.cmd`，它会尝试移除本目录文件的 Internet 锁定标记后启动程序。**不要**为了运行本程序关闭 Windows 安全中心或整个 SmartScreen；不建议在无法确认文件来源的情况下继续。详细说明见 `dist/解除SmartScreen提示.txt`。
 
 > 真正让所有用户都看不到提示需要购买并使用受信任的代码签名证书。当前发布包未签名，随包的 `SHA256.txt` 可用于核对文件内容。
 
 若提示中没有“仍要运行”按钮，可能是系统启用了“智能应用控制（Smart App Control）”或受单位策略管理，需要到 Windows 安全中心或管理员处处理。
 
 ![轻PPT 全屏烟花特效](docs/screenshot-fireworks.png)
+
+## 2.3 新功能：模板中心
+
+- 顶部工具栏新增“模板”按钮，打开模板中心。
+- 内置 6 套主题：商务蓝、深色科技、极简留白、教育课堂、学术答辩、创意橙。
+- 每套主题生成 5 张可编辑幻灯片：封面、目录、章节页、内容页、结束页。
+- 模板不是图片，而是由文本框、矩形、圆角矩形和椭圆等独立对象组成，应用后可在轻PPT中逐项修改。
+- 选择模板时会先完成当前编辑并询问是否保存；应用后沿用“新建演示文稿”的流程替换当前内容。
+- 模板中心提供主题列表和 5 页缩略预览，便于选择版式风格。
 
 ## 2.1 / 2.2 兼容性进展
 
@@ -123,6 +131,8 @@
 - 保存 / 另存为 `.pptx`，支持拖放打开 `.pptx`、拖放插入图片和媒体，以及命令行直接打开文件。
 
 ## 快速上手
+
+需要快速开始时，点击顶部工具栏“模板”，在模板中心选择一套主题，再逐页修改文字即可。
 
 1. 点击顶部工具栏的“文本”或形状工具，然后在画布上单击或拖拽。
 2. 双击画布上的对象修改文字，`Esc` 取消，`Ctrl + Enter` 完成（点击空白处也会完成）。
@@ -229,8 +239,9 @@
 - 使用 WPS COM 打开 2.2 导出的高级探针：能读取页面切换（`EntryEffect`）和 3 条主动画，其中包括动作路径效果。
 - 使用程序内置自测（`--selftest`）验证“保存 → 打开 → 再保存 → 再打开”，并额外生成删除页内 `p:extLst` 的副本，验证原生时间线与 customXml 回退；同时覆盖自动 / 与上一动画同时触发、动作路径和页面切换。
 - 使用无窗口 PowerShell 探针验证：页面切换完成前不启动动画、与上一动画同时的动画并发执行、动作路径播放结束后对象位置为路径终点。
+- 使用无窗口检查确认主窗口工具栏已出现“模板”按钮；模板中心可以构造，生成 6 个主题列表项、6 个预览子项；内置自测进一步验证 6 套主题 × 5 页模板的生成、对象数量和克隆。
 - 使用 **python-pptx 1.0.2** 打开导出文件，读取到 3 页、媒体关系、`ppt/media/media1.wav` 和页面中的媒体形状；轻PPT重新打开时仍恢复为 6 / 2 / 3 个用户对象。
-- 使用 `tests/validate_native_pptx.py` 做结构校验：时间节点 ID 唯一、动画目标存在、媒体关系类型正确、`p:timing` 位于 `p:extLst` 之前。
+- 使用 [`tests/validate_native_pptx.py`](tests/validate_native_pptx.py) 做结构校验：时间节点 ID 唯一、动画目标存在、媒体关系类型正确、`p:timing` 位于 `p:extLst` 之前。
 - 构建机器上没有安装 Microsoft PowerPoint，因此未在 PowerPoint 中实际点击验证；PowerPoint 侧只按标准 OOXML 结构验证。
 
 导出的 `.pptx` 在 WPS 中的静态渲染效果（不播放动画；第 3 页可见原生页面特效的 `LPPFX` 辅助星形）：
@@ -256,7 +267,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 自测会生成 `selftest.pptx`、`selftest-roundtrip.pptx`、`selftest-video.pptx`、`selftest-advanced.pptx`、`selftest-noext.pptx` 和 `selftest-report.txt`；退出码为 0 表示通过。除扩展区往返外，自测还会检查标准 `p:timing`、媒体标记 / 关系、时间节点 ID 唯一性、页面特效辅助形状、视频的自动播放 / 循环计时，以及：
 
 - 删除页内 `p:extLst`（模拟 WPS 保存行为）后动画、页面特效和图表数据是否从原生节点与 customXml 回退恢复；
-- “与上一动画同时”触发、动作路径和页面切换的导出 / 导入。
+- “与上一动画同时”触发、动作路径和页面切换的导出 / 导入；
+- 模板中心 6 套主题、每套 5 张页面的生成与可编辑对象克隆。
 
 需要做无窗口的放映调度检查时，可运行 `tests\show_window_probe.ps1`（验证页面切换等待、并发和时间线推进）和 `tests\motion_path_probe.ps1`（验证动作路径终点）。正常使用无需运行。
 
@@ -272,7 +284,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 LightPPT/
 ├─ dist/
 │  ├─ LightPPT.exe              单文件可执行程序
-│  ├─ LightPPT-v2.2.0.zip       发布压缩包
+│  ├─ LightPPT-v2.3.0.zip       发布压缩包
 │  ├─ README.md                 本说明的发布副本
 │  ├─ 使用说明.txt
 │  ├─ 解除SmartScreen提示.txt
@@ -297,9 +309,11 @@ LightPPT/
 │  ├─ Charting.cs               柱状 / 条形 / 折线 / 饼图原生绘制
 │  ├─ Media.cs                  媒体封面、临时文件、扩展名与内容类型
 │  ├─ EditorCanvas.cs           画布选择、缩放、插入、行内文字编辑
-│  ├─ MainWindow.cs             主窗口、文件操作、撤销重做、快捷键、媒体 / 图表插入
+│  ├─ MainWindow.cs             主窗口、文件操作、撤销重做、快捷键、媒体 / 图表 / 模板入口
 │  ├─ MainWindow.Slides.cs      幻灯片列表与页面管理
 │  ├─ MainWindow.Inspector.cs   属性 / 动画面板与格式设置
+│  ├─ MainWindow.TemplateCenter.cs 模板中心打开与新建流程
+│  ├─ TemplateCenterWindow.cs   模板目录、6 套主题与 5 页缩略预览
 │  ├─ ChartEditorWindow.cs      图表数据编辑器
 │  ├─ MediaPreviewWindow.cs     视频 / 音频预览播放器
 │  ├─ ShowSlideCanvas.cs        放映画面、媒体占位与点击播放
@@ -325,6 +339,7 @@ LightPPT/
 │  ├─ validate_native_pptx.py   原生时间线 / 媒体结构校验脚本
 │  ├─ show_window_probe.ps1     无窗口放映调度探针
 │  └─ motion_path_probe.ps1     无窗口动作路径探针
+├─ .gitignore
 ├─ build.ps1
 └─ README.md
 ```
@@ -343,7 +358,7 @@ LightPPT/
 - 只支持单对象选择和编辑，不支持框选、多选、复制 / 粘贴对象或幻灯片拖拽排序。
 - 不支持对象旋转、组合、表格、SmartArt、动作按钮和演讲者备注；页面切换支持常见效果，但不支持自动换片时间和切换音效。
 - 文本对象只支持一种统一文本样式。
-- 不支持模板 / 主题切换、主题字体 / 主题色编辑。
+- 不支持导入 PowerPoint 模板（`.potx` / `.thmx`）、主题字体或主题色编辑；模板中心只提供内置的可编辑版式，不会修改母版或主题。
 - 图片不进行裁剪、透明度或滤镜处理。
 - 每个媒体文件上限约 350 MB；大文件会使 `.pptx` 很大。
 - Windows 字体列表取自系统；如果打开文件的机器没有原字体，会用系统替代字体显示。

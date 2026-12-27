@@ -401,6 +401,25 @@ namespace LightPPT
                 baseline.StrokeThickness = 1.2;
                 c.Children.Add(baseline);
             }
+            else if (icon == "template")
+            {
+                for (int iy = 0; iy < 2; iy++)
+                {
+                    for (int ix = 0; ix < 2; ix++)
+                    {
+                        Border tile = new Border();
+                        tile.Width = 7;
+                        tile.Height = 7;
+                        tile.CornerRadius = new CornerRadius(1.5);
+                        tile.Background = ix == 0 && iy == 0 ? stroke : light;
+                        tile.BorderBrush = stroke;
+                        tile.BorderThickness = new Thickness(1);
+                        Canvas.SetLeft(tile, 1.5 + ix * 8);
+                        Canvas.SetTop(tile, 1.5 + iy * 8);
+                        c.Children.Add(tile);
+                    }
+                }
+            }
             else
             {
                 return new Canvas();

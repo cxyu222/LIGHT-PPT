@@ -210,6 +210,34 @@ namespace LightPPT
                     advancedLoadedSlide.TransitionDurationMs == 500, "native slide transition import", log, ref ok);
                 log.Add("Advanced pass: " + advancedPath);
 
+                List<TemplateInfo> templates = TemplateCatalog.Create();
+                Check(templates != null && templates.Count == 6, "template count", log, ref ok);
+                bool templateSlidesOk = templates != null && templates.Count == 6;
+                bool templateElementsOk = templateSlidesOk;
+                if (templateSlidesOk)
+                {
+                    for (int i = 0; i < templates.Count; i++)
+                    {
+                        PresentationModel tp = templates[i].Presentation;
+                        if (tp == null || tp.Slides.Count != 5)
+                        {
+                            templateSlidesOk = false;
+                            templateElementsOk = false;
+                            break;
+                        }
+                        for (int s = 0; s < tp.Slides.Count; s++)
+                        {
+                            if (tp.Slides[s].Elements.Count == 0) templateElementsOk = false;
+                        }
+                    }
+                }
+                Check(templateSlidesOk, "template slide count", log, ref ok);
+                Check(templateElementsOk, "template editable elements", log, ref ok);
+                PresentationModel templateClone = templates[0].Presentation.Clone();
+                Check(templateClone.Slides.Count == 5 && templateClone.Slides[0].Elements.Count > 0,
+                    "template clone", log, ref ok);
+                log.Add("Template pass: " + templates.Count + " themes x 5 slides");
+
                 // Save the loaded presentation again to exercise repeated roundtrips.
                 string secondPath = Path.Combine(dir, "selftest-roundtrip.pptx");
                 PptxIO.Save(loaded.Presentation, secondPath);
