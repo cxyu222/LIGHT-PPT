@@ -1,0 +1,25 @@
+# Visual Studio / IDE
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs (keep dist/LightPPT.exe and published releases tracked)
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.pdb
+*.cache
+
+# Local test output
+/tests/out/
+/tests/selftest-*/
+/tests/*.tmp
+
+# Temporary / operating-system files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+desktop.ini

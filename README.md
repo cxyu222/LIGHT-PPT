@@ -290,6 +290,8 @@ LightPPT/
 │  ├─ 解除SmartScreen提示.txt
 │  ├─ 解除锁定并启动.cmd
 │  ├─ SHA256.txt
+│  └─ archive/
+│     └─ v2.2.0/                 旧版发布文件归档（保留，不参与当前构建）
 │  └─ docs/
 │     ├─ screenshot-main.png
 │     ├─ screenshot-fireworks.png
