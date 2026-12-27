@@ -1,16 +1,20 @@
-# 轻PPT 2.3 · 轻量演示文稿编辑器
+# 轻PPT 2.4.1 · 轻量演示文稿编辑器
+
+> 本文件是发布包内的说明；LightPPT.exe、LightPPT-Setup-2.4.1.exe、示例文件与截图都在本目录。源码、构建脚本和测试请使用项目源码仓库或源码压缩包；项目根目录 README.md 为源码仓库版。
 
 ![轻PPT 主界面](docs/screenshot-main.png)
 
-**轻PPT** 是一个原生 Windows 桌面 PPT 编辑器：单文件 EXE、无安装步骤，体积约 345 KB，支持打开和保存标准 `.pptx` 文件。2.0 版本加入了**进入 / 强调 / 退出动画、页面特效（满屏烟花、彩纸雨）、视频与音频、可编辑图表**；**2.1 版本把对象动画、页面特效和音视频写入 PowerPoint / WPS 原生可播放结构；2.2 版本进一步加入 WPS / PowerPoint 原生动画、页面切换、动作路径和媒体的反向导入，并在 WPS 重新保存后恢复轻PPT自己的图表、页面特效与动画数据；2.3 版本加入模板中心，内置 6 套主题、每套 5 张可编辑幻灯片**。
+**轻PPT** 是一个原生 Windows 桌面 PPT 编辑器：便携版是单文件 EXE，体积约 392 KB，支持打开和保存标准 `.pptx` 文件。2.0 版本加入了**进入 / 强调 / 退出动画、页面特效（满屏烟花、彩纸雨）、视频与音频、可编辑图表**；**2.1 版本把对象动画、页面特效和音视频写入 PowerPoint / WPS 原生可播放结构；2.2 版本加入 WPS / PowerPoint 原生动画、页面切换、动作路径和媒体的反向导入，并在 WPS 重新保存后恢复轻PPT自己的图表、页面特效与动画数据；2.3 版本加入模板中心；2.4 版本加入简体中文 / English 双语界面与 Windows 安装包；2.4.1 版本让安装程序自动检测并安装 .NET Framework 4.8**。本次 2.4.1 增强版加入 **Windows 7 / 8.1 兼容、21 种分类形状库和更紧凑的顶部菜单布局**。
 
-## 直接运行
+## 下载与安装
 
-- 可执行文件：[`dist/LightPPT.exe`](dist/LightPPT.exe)
-- 发布压缩包：[`dist/LightPPT-v2.3.0.zip`](dist/LightPPT-v2.3.0.zip)
-- 系统要求：Windows 10 / 11（x86 或 x64），.NET Framework 4.8（Windows 10 1903+ 和 Windows 11 通常已自带）。
-- 单文件运行，不需要安装，不附带 DLL，也不需要联网。
-- 双击运行；也可以把 `.pptx`、图片、视频或音频拖进窗口；或在命令行执行 `LightPPT.exe "文件.pptx"`。
+- 安装包（推荐）：[`LightPPT-Setup-2.4.1.exe`](LightPPT-Setup-2.4.1.exe)
+- 便携版：[`LightPPT.exe`](LightPPT.exe)
+- 系统要求：Windows 7 SP1 / 8.1 / 10 / 11（x86 或 x64），.NET Framework 4.8。Windows 10 1903+ 和 Windows 11 通常已自带；Windows 7 SP1 / 8.1 需要安装 .NET 4.8，Windows 7 还需要 SP1 和 SHA-2 支持更新。安装包检测到缺失时会自动下载并安装；如自动安装失败，按提示从 Microsoft 手动安装。
+- 安装版：双击安装包，安装到当前用户的 `%LOCALAPPDATA%\Programs\LightPPT`，不需要管理员权限；可以选择中文 / English、是否创建桌面 / 开始菜单快捷方式。若系统缺少 .NET Framework 4.8，安装器会自动联网下载并安装（可能需要管理员权限确认）。安装完成后可从 Windows“设置 → 应用”或开始菜单中的“卸载轻PPT / Uninstall LightPPT”卸载。安装目录只比便携版多一个用于卸载的 `Uninstall.exe`。
+- 便携版：单文件运行，不需要安装，不附带 DLL，也不需要联网。
+- 运行：双击 `LightPPT.exe`；也可以把 `.pptx`、图片、视频或音频拖进窗口；或在命令行执行 `LightPPT.exe "文件.pptx"`。
+- 语言：安装时可以选中文 / English；便携版默认跟随 Windows 显示语言，运行后可在顶部工具栏的语言下拉框中切换。首次切换会保存当前文稿并自动重启轻PPT。
 
 ### SmartScreen 提示说明
 
@@ -27,7 +31,9 @@
 2. 右键 `LightPPT.exe` → **属性** → 勾选底部的**解除锁定** → 确定。
 3. 双击运行。如果仍出现 SmartScreen，点击**更多信息 → 仍要运行**。
 
-也可以直接双击随包的 `解除锁定并启动.cmd`，它会尝试移除本目录文件的 Internet 锁定标记后启动程序。**不要**为了运行本程序关闭 Windows 安全中心或整个 SmartScreen；不建议在无法确认文件来源的情况下继续。详细说明见 `dist/解除SmartScreen提示.txt`。
+安装包 `LightPPT-Setup-2.4.1.exe` 同样未签名。如果是从浏览器直接下载的安装包，先右键安装包 → **属性** → 勾选**解除锁定** → 确定，再双击；如果安装包在发布压缩包内，先整体解压到普通文件夹再处理。
+
+也可以直接双击随包的 `解除锁定并启动.cmd`，它会尝试移除本目录文件的 Internet 锁定标记后启动便携版 `LightPPT.exe`。**不要**为了运行本程序关闭 Windows 安全中心或整个 SmartScreen；不建议在无法确认文件来源的情况下继续。详细说明见 `dist/解除SmartScreen提示.txt`。
 
 > 真正让所有用户都看不到提示需要购买并使用受信任的代码签名证书。当前发布包未签名，随包的 `SHA256.txt` 可用于核对文件内容。
 
@@ -35,13 +41,69 @@
 
 ![轻PPT 全屏烟花特效](docs/screenshot-fireworks.png)
 
-## 2.3 新功能：模板中心
+## 2.4 新功能：中英双语与安装包
+
+### 双语界面
+
+- 顶部工具栏新增语言下拉框，可在“简体中文”和“English”之间切换。安装包内也可以选择语言。
+- 语言优先使用安装时或上一次在轻PPT中保存的选择；没有设置时跟随 Windows 显示语言：中文系统使用简体中文，其他系统使用 English。
+- 设置保存在 `%LOCALAPPDATA%\LightPPT\settings.ini` 中，格式为 `language=zh-CN` 或 `language=en-US`。
+- 切换语言前会提示需要重新启动轻PPT；当前文稿如果有未保存修改，会先保存（必要时弹出另存为），然后保存语言设置、自动重启并重新打开当前文件。
+- 英文翻译覆盖主界面、属性 / 动画面板、模板中心、图表编辑器、媒体预览、放映提示、文件对话框标题 / 过滤器和错误提示。界面文案翻译表位于源码的 `assets/lang-en.tsv`，共 345 条中文源文案；Windows 文件对话框自身的按钮仍由系统语言决定。
+- 中文是源语言；新增界面文案时只需在代码中用 `L.T("中文文案")` 包裹，并在英文表中补充对应翻译。已经确认要固定英文的地方可以使用 `L.T("中文", "English")`。
+
+### Windows 安装包
+
+- 新增 `LightPPT-Setup-2.4.1.exe`，采用自定义 WPF 安装程序（不依赖 Inno Setup、NSIS 或 WiX）。
+- 安装到当前用户：默认 `%LOCALAPPDATA%\Programs\LightPPT`，不需要管理员权限；也可以修改安装位置。
+- 安装器界面支持简体中文 / English，安装器会优先显示已保存的应用语言。
+- 可选创建桌面快捷方式和开始菜单快捷方式；开始菜单中同时提供“卸载轻PPT / Uninstall LightPPT”。
+- 写入当前用户的 Windows“应用和功能”卸载项，包含版本、安装位置、静默卸载命令和语言信息。
+- 安装后只需 `LightPPT.exe` 和 `Uninstall.exe` 即可运行 / 卸载；`Uninstall.exe` 是安装器的副本，包含完整的卸载逻辑。
+- 卸载会移除程序、桌面 / 开始菜单快捷方式和卸载注册表项；`%LOCALAPPDATA%\LightPPT` 下的用户语言设置会保留，方便下次安装继续使用。
+- 安装包同样没有数字签名，首次运行可能需要按 SmartScreen 提示解除锁定或选择“更多信息 → 仍要运行”。
+
+## 2.4.1 安装器更新：自动检测并安装 .NET Framework 4.8
+
+- 安装程序启动时会检测 `.NET Framework 4.8`（同时识别 4.8.1 及更高版本），并在界面底部显示检测结果。
+- 点击“安装”时，如果检测到缺少 .NET Framework 4.8，会自动从 Microsoft 官方下载 `.NET Framework 4.8 Web 安装程序`并静默运行，随后继续安装轻PPT；无需用户手动打开浏览器。
+- 下载和安装 .NET 需要联网；安装 .NET 可能需要管理员权限，Windows 会弹出 UAC 确认。下载或安装失败时会显示错误和 Microsoft 官方手动下载地址，安装不会继续。
+- 如果 .NET 安装完成但要求重启电脑，安装器仍会完成轻PPT文件复制，但会禁用“启动轻PPT”选项并提示重启电脑，避免在 .NET 4.8 生效前直接启动。
+- 安装包会对检测结果、.NET 安装进度、启动状态和重启提示进行中英文显示。
+- `--silent` 静默安装同样会自动检测并安装；如果缺少 .NET，建议用管理员身份运行静默安装。
+- 安装器自身是 .NET Framework 4.x 程序，因此系统上完全没有 .NET Framework 4.x 时，安装器无法启动；Windows 10 / 11 通常自带 .NET Framework 4.x，Windows 7 SP1 / 8.1 需要先具备 .NET Framework 4.x（通常已随系统更新安装），或直接安装 .NET Framework 4.8。
+- 手动下载地址：`https://dotnet.microsoft.com/download/dotnet-framework/net48`。
+
+## 2.4.1 增强：老系统兼容、分类形状库与菜单优化
+
+### 老系统与低分辨率适配
+
+- 应用清单加入 Windows 7 兼容声明；程序为 AnyCPU，可在 32 位和 64 位 Windows 上运行。
+- 主窗口最小尺寸调整为 900 × 500，启动时根据工作区大小自动选择初始尺寸。窗口窄于 1200 px 时顶部栏自动隐藏品牌文字、缩短文件名，工具栏隐藏右侧提示，给画布留出空间。
+- 安装器窗口高度根据当前工作区自动缩小，内容区域可滚动，避免在 768/600 高度或 125% 缩放的屏幕上把“安装”按钮挤出屏幕。
+- 在老显卡、远程桌面或 WPF 软件渲染环境（Render Tiers 0/1）中自动关闭投影阴影，减少界面卡顿；画布、形状、图表和放映不受影响。
+- 安装目录无写入权限、安装文件被占用等情况会显示明确的路径和中文处理建议，并写入安装日志；访问被拒绝时不再只显示底层的“对路径……的访问被拒绝”。安装日志位于 `%TEMP%\LightPPT-Setup.log`。
+- 支持的最低系统为 Windows 7 SP1；Windows XP / Vista 不支持。Windows 7 / 8.1 需要 .NET Framework 4.8，Windows 7 请先完成 SP1 与 SHA-2 支持更新；若安装器自动下载 .NET 失败，可按提示从 Microsoft 手动安装。
+
+### 分类形状库
+
+顶部工具栏原来并排的 5 个形状按钮整合为一个带下拉画廊的“形状”按钮。画廊按类别展示 **21 种形状**：
+
+- 基本形状：矩形、圆角矩形、椭圆、三角形、直线、菱形、平行四边形、梯形、五边形、六边形、八边形、加号。
+- 箭头：右箭头、左箭头、上箭头、下箭头。
+- 装饰：五角星、心形、云形、闪电、月牙。
+
+新形状全部是可编辑的矢量对象，可以改填充、描边、文字、位置和大小，也可以添加动画、保存为原生 OOXML 预设形状并在 WPS / PowerPoint 中打开。工具栏按钮数量减少，菜单更整洁，新增形状不再挤占顶部空间。
+
+![分类形状库](docs/screenshot-shapes.png)
+
+## 2.3 模板中心
 
 - 顶部工具栏新增“模板”按钮，打开模板中心。
 - 内置 6 套主题：商务蓝、深色科技、极简留白、教育课堂、学术答辩、创意橙。
 - 每套主题生成 5 张可编辑幻灯片：封面、目录、章节页、内容页、结束页。
 - 模板不是图片，而是由文本框、矩形、圆角矩形和椭圆等独立对象组成，应用后可在轻PPT中逐项修改。
-- 选择模板时会先完成当前编辑并询问是否保存；应用后沿用“新建演示文稿”的流程替换当前内容。
+- 选择模板时会先完成当前编辑并询问是否保存；应用后沿用“新建演示文稿”的流程替换当前内容。模板应用后会标记为未保存的新文稿，关闭或切换语言时会提示保存。
 - 模板中心提供主题列表和 5 页缩略预览，便于选择版式风格。
 
 ## 2.1 / 2.2 兼容性进展
@@ -143,6 +205,7 @@
 7. 不选中对象时，右侧页面设置可安排页面切换；来自 WPS / PowerPoint 的切换也会显示在这里。
 8. 点击媒体对象（或直接在工具栏插视频 / 音频）后，可在“属性”页签设置自动播放、循环播放，或点击“预览播放”。
 9. 点击“保存”或“另存为”生成 `.pptx`；点击右上角“▶ 放映”从当前页开始预览。
+10. 顶部语言下拉框可以切换“简体中文 / English”；切换前会保存当前文稿并重启轻PPT。
 
 ## 快捷键
 
@@ -220,7 +283,7 @@
 - 占位符字号、行距、段落间距可能与 PowerPoint 有细微差异。
 - 项目符号与编号、缩进、字符间距、旋转、艺术字、文本效果、渐变填充等格式会简化或丢失。
 - 母版 / 版式中的装饰性图形、图片背景不导入；只继承可解析的背景色。
-- 表格、SmartArt、组合对象、箭头 / 星形 / 流程图形状、PowerPoint 原生图表和图表工作簿会被跳过并给出“部分内容已简化”的提示。
+- 表格、SmartArt、组合对象、流程图 / 剪影 / 弧线等未内置的预设形状、PowerPoint 原生图表和图表工作簿会被跳过并给出“部分内容已简化”的提示。
 - 原生动画只解析常见效果和主循环；组合动画、按指定对象触发、延迟 / 重复等高级参数尚未完整还原；未识别的进入 / 退出 / 强调效果会按类别近似为淡入 / 淡出 / 脉冲。
 - 文本范围动画会合并到整个对象；WPS 为同一动画生成的“整对象 + 文本范围”重复行会去重。
 - 原生页面切换支持常见效果；未知切换会保留原始 XML，但在轻PPT中播放时以淡入近似。
@@ -240,8 +303,17 @@
 - 使用程序内置自测（`--selftest`）验证“保存 → 打开 → 再保存 → 再打开”，并额外生成删除页内 `p:extLst` 的副本，验证原生时间线与 customXml 回退；同时覆盖自动 / 与上一动画同时触发、动作路径和页面切换。
 - 使用无窗口 PowerShell 探针验证：页面切换完成前不启动动画、与上一动画同时的动画并发执行、动作路径播放结束后对象位置为路径终点。
 - 使用无窗口检查确认主窗口工具栏已出现“模板”按钮；模板中心可以构造，生成 6 个主题列表项、6 个预览子项；内置自测进一步验证 6 套主题 × 5 页模板的生成、对象数量和克隆。
+- 使用 `tests/validate_l10n.py` 检查英文文案表：345 / 345 条完整、键顺序一致、无空白值、无残留中文，`{0}` / `{1}` / `{2}` 占位符数量一致。
+- 使用无窗口 WPF 检查验证中英文主窗口、模板中心和安装器界面的标题、按钮、主题列表项和语言下拉切换；英文界面中对象动画显示 `Fade Out`、页面切换显示 `Fade`。
+- 形状库测试：21 种形状在自测中全部按各自的 OOXML 预设名称往返成功；无窗口 UI 检查确认“形状”画廊包含 21 个形状项、选择/文本两个顶层工具按钮、三个分类标题，以及选中六边形后的工具状态和按钮高亮。
+- 布局检查：主窗口在 900×500、976×672、1200×700 和 1380×816 窗口尺寸下均可布局；窗口宽度低于 1200 时隐藏品牌文字并缩短标题；安装器在 450 px 高度下主体滚动条生效。
+- Windows 7 兼容模式（`__COMPAT_LAYER=WIN7RTM`）下主程序 `--selftest` 通过；主程序另以 `/platform:x86` 编译并自测通过；实际 Windows 7 SP1 机器和 32 位 Windows 操作系统未在本机构建环境中实机验证。
+- 安装器完成静默安装 / 卸载集成测试：桌面与开始菜单快捷方式、HKCU 卸载项、`language=en-US` 设置、安装器中英文界面、卸载清理和安装目录自删除均通过。
+- 本机 .NET Framework 检测：当前系统 Release 533320（4.8.1）被判定为已安装；阈值检查确认 528039 为未安装、528040 / 533320 为已安装；32 位进程中的检测也为已安装。
+- 使用模拟 .NET 安装程序验证退出码 0 / 3010 / 1602 / 1603 的处理，使用本地文件 URI 验证下载复制、最小大小和 MZ 头校验；使用无窗口界面检查验证了“已安装 / 未检测到 / 安装中 / 安装失败”状态以及缺失提示、管理员权限提示的中英文切换。
+- 当前自动化构建环境无法连接 Microsoft 下载地址，实际联网下载并由 Windows UAC 提升安装 .NET Framework 4.8 的路径未在本机完整跑通；该路径使用 Microsoft 官方 Web 安装程序 URL 和 `/quiet /norestart` 参数，下载或安装失败时会提示手动下载地址。
 - 使用 **python-pptx 1.0.2** 打开导出文件，读取到 3 页、媒体关系、`ppt/media/media1.wav` 和页面中的媒体形状；轻PPT重新打开时仍恢复为 6 / 2 / 3 个用户对象。
-- 使用 [`tests/validate_native_pptx.py`](tests/validate_native_pptx.py) 做结构校验：时间节点 ID 唯一、动画目标存在、媒体关系类型正确、`p:timing` 位于 `p:extLst` 之前。
+- 使用 `tests/validate_native_pptx.py` 做结构校验：时间节点 ID 唯一、动画目标存在、媒体关系类型正确、`p:timing` 位于 `p:extLst` 之前。
 - 构建机器上没有安装 Microsoft PowerPoint，因此未在 PowerPoint 中实际点击验证；PowerPoint 侧只按标准 OOXML 结构验证。
 
 导出的 `.pptx` 在 WPS 中的静态渲染效果（不播放动画；第 3 页可见原生页面特效的 `LPPFX` 辅助星形）：
@@ -256,7 +328,27 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-构建结果输出到 `dist\LightPPT.exe`。源码全部在 `src` 下，主题资源在 `assets\theme1.xml`，通过编译资源嵌入 EXE。
+构建结果输出到 `dist\LightPPT.exe`。源码全部在 `src` 下，主题资源在 `assets\theme1.xml`，英文界面表在 `assets\lang-en.tsv`，通过编译资源嵌入 EXE。
+
+构建安装包（会先自动重新构建应用，再把 `dist\LightPPT.exe` 作为资源嵌入安装器）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1
+```
+
+构建结果输出到 `dist\LightPPT-Setup-2.4.1.exe`。安装器源码在 `installer` 下，使用同一个 .NET Framework C# 编译器和 WPF，不依赖额外的安装制作工具。`installer\DotNetPrerequisite.cs` 负责 .NET Framework 4.8 检测、官方 Web 安装程序下载和安装返回码处理。
+
+如果 `dist\LightPPT.exe` 正在运行、暂时无法覆盖，可以只重建安装器并沿用当前应用文件：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 -SkipAppBuild
+```
+
+界面本地化的工作方式：
+
+- 中文文案是源代码里的源字符串，用 `L.T("中文")` 包裹；英文翻译从嵌入的 `assets/lang-en.tsv` 读取。
+- 少数需要固定双语的地方使用 `L.T("中文", "English")`。
+- 修改文案后，可用 Python 3 运行 `tests\extract_l10n_calls.py` 重新提取中文键，再用 `tests\validate_l10n.py` 检查英文表是否完整、占位符是否一致。
 
 ## 程序自测
 
@@ -264,11 +356,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 .\dist\LightPPT.exe --selftest .\tests\out
 ```
 
-自测会生成 `selftest.pptx`、`selftest-roundtrip.pptx`、`selftest-video.pptx`、`selftest-advanced.pptx`、`selftest-noext.pptx` 和 `selftest-report.txt`；退出码为 0 表示通过。除扩展区往返外，自测还会检查标准 `p:timing`、媒体标记 / 关系、时间节点 ID 唯一性、页面特效辅助形状、视频的自动播放 / 循环计时，以及：
+自测会生成 `selftest.pptx`、`selftest-roundtrip.pptx`、`selftest-video.pptx`、`selftest-advanced.pptx`、`selftest-noext.pptx`、`selftest-shapes.pptx` 和 `selftest-report.txt`；退出码为 0 表示通过。除扩展区往返外，自测还会检查标准 `p:timing`、媒体标记 / 关系、时间节点 ID 唯一性、页面特效辅助形状、视频的自动播放 / 循环计时，以及：
 
 - 删除页内 `p:extLst`（模拟 WPS 保存行为）后动画、页面特效和图表数据是否从原生节点与 customXml 回退恢复；
 - “与上一动画同时”触发、动作路径和页面切换的导出 / 导入；
-- 模板中心 6 套主题、每套 5 张页面的生成与可编辑对象克隆。
+- 形状目录中全部 21 种形状的 OOXML 预设名称往返；
+- 模板中心 6 套主题、每套 5 张页面的生成与可编辑对象克隆；
+- 英文界面翻译表是否成功嵌入并可加载（345 条），以及语言枚举和查询是否正常。
+
+界面翻译完整性可以另外用 Python 3 检查：
+
+```powershell
+python .\tests\extract_l10n_calls.py
+python .\tests\validate_l10n.py
+```
+
+`validate_l10n.py` 会检查键是否一一对应且顺序一致、翻译是否为空、是否残留中文、`{0}` / `{1}` / `{2}` 占位符数量是否一致。
 
 需要做无窗口的放映调度检查时，可运行 `tests\show_window_probe.ps1`（验证页面切换等待、并发和时间线推进）和 `tests\motion_path_probe.ps1`（验证动作路径终点）。正常使用无需运行。
 
@@ -283,17 +386,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```text
 LightPPT/
 ├─ dist/
-│  ├─ LightPPT.exe              单文件可执行程序
-│  ├─ LightPPT-v2.3.0.zip       发布压缩包
+│  ├─ LightPPT.exe              单文件便携版
+│  ├─ LightPPT-Setup-2.4.1.exe  当前用户安装包
+│  ├─ LightPPT-v2.4.1.zip       发布压缩包
 │  ├─ README.md                 本说明的发布副本
 │  ├─ 使用说明.txt
 │  ├─ 解除SmartScreen提示.txt
 │  ├─ 解除锁定并启动.cmd
 │  ├─ SHA256.txt
-│  └─ archive/
-│     └─ v2.2.0/                 旧版发布文件归档（保留，不参与当前构建）
 │  └─ docs/
 │     ├─ screenshot-main.png
+│     ├─ screenshot-shapes.png
 │     ├─ screenshot-fireworks.png
 │     ├─ screenshot-chart-editor.png
 │     ├─ preview-export.png
@@ -308,10 +411,11 @@ LightPPT/
 │  ├─ PptxIO.NativeEffects.cs    页面特效的原生辅助形状与时间线
 │  ├─ ImageUtil.cs              图片校验、解码与格式归一化
 │  ├─ Rendering.cs              元素与幻灯片绘制
+│  ├─ Shapes.cs                 21 种形状目录、OOXML 预设映射与矢量几何
 │  ├─ Charting.cs               柱状 / 条形 / 折线 / 饼图原生绘制
 │  ├─ Media.cs                  媒体封面、临时文件、扩展名与内容类型
 │  ├─ EditorCanvas.cs           画布选择、缩放、插入、行内文字编辑
-│  ├─ MainWindow.cs             主窗口、文件操作、撤销重做、快捷键、媒体 / 图表 / 模板入口
+│  ├─ MainWindow.cs             主窗口、文件操作、撤销重做、快捷键、媒体 / 图表 / 模板 / 形状库入口
 │  ├─ MainWindow.Slides.cs      幻灯片列表与页面管理
 │  ├─ MainWindow.Inspector.cs   属性 / 动画面板与格式设置
 │  ├─ MainWindow.TemplateCenter.cs 模板中心打开与新建流程
@@ -321,28 +425,43 @@ LightPPT/
 │  ├─ ShowSlideCanvas.cs        放映画面、媒体占位与点击播放
 │  ├─ FireworksLayer.cs         满屏烟花 / 彩纸雨粒子特效
 │  ├─ SlideshowWindow.cs        全屏放映、页面切换、动画时间线、翻页
-│  ├─ Ui.cs                     样式、矢量图标、颜色选择器
-│  ├─ SelfTest.cs               内置往返自测
+│  ├─ Localization.cs           双语查询、语言检测与设置存储
+│  ├─ Ui.cs                     样式、矢量图标、形状图标、颜色选择器
+│  ├─ SelfTest.cs               内置往返自测（含 21 种形状）
+│  └─ AssemblyInfo.cs
+├─ installer/
+│  ├─ SetupProgram.cs           参数解析与安装 / 卸载入口
+│  ├─ SetupWindow.cs            双语 WPF 安装界面
+│  ├─ SetupCore.cs              文件、快捷方式、注册表、卸载核心
+│  ├─ DotNetPrerequisite.cs     .NET 4.8 检测与自动下载安装
+│  ├─ SetupLanguage.cs          安装器语言
+│  ├─ SetupLog.cs               安装日志
 │  └─ AssemblyInfo.cs
 ├─ assets/
 │  ├─ app.ico                   应用图标
-│  ├─ app.manifest              高 DPI 与兼容性清单
+│  ├─ app.manifest              高 DPI、Windows 7-11 兼容性清单
 │  ├─ theme1.xml                OOXML 主题部件
+│  ├─ lang-en.tsv               英文界面文案表（嵌入 EXE）
 │  └─ app-preview.png           图标预览 / 测试图片
 ├─ docs/
 │  ├─ screenshot-main.png       程序界面截图
+│  ├─ screenshot-shapes.png     分类形状库截图
 │  ├─ screenshot-fireworks.png  全屏烟花放映截图
 │  ├─ screenshot-chart-editor.png 图表编辑器截图
 │  ├─ preview-export.png        WPS 渲染的导出预览
 │  └─ 示例演示.pptx             可打开的示例演示文稿
 ├─ tests/
 │  ├─ rich-input.pptx           复杂 python-pptx 导入测试文件
+│  ├─ extract_l10n_calls.py     提取界面中文键
+│  ├─ validate_l10n.py          校验英文文案表
+│  ├─ l10n-keys-all.tsv         当前界面中文键清单
 │  ├─ validate_sample_deck.py   python-pptx 读取校验脚本
 │  ├─ validate_native_pptx.py   原生时间线 / 媒体结构校验脚本
 │  ├─ show_window_probe.ps1     无窗口放映调度探针
 │  └─ motion_path_probe.ps1     无窗口动作路径探针
 ├─ .gitignore
 ├─ build.ps1
+├─ build-installer.ps1
 └─ README.md
 ```
 
@@ -364,8 +483,14 @@ LightPPT/
 - 图片不进行裁剪、透明度或滤镜处理。
 - 每个媒体文件上限约 350 MB；大文件会使 `.pptx` 很大。
 - Windows 字体列表取自系统；如果打开文件的机器没有原字体，会用系统替代字体显示。
-- 尚未进行数字签名；SmartScreen 可能提示未知发布者。
-- 依赖 .NET Framework 4.8，因此不支持没有该运行时的精简版 Windows 环境。
+- 安装器只支持当前用户安装，不提供 MSI、所有用户安装或自动更新；卸载不会删除 `%LOCALAPPDATA%\LightPPT` 下的用户设置文件。
+- 自动安装 .NET Framework 4.8 需要联网，并且可能请求管理员权限；当前使用的是 Microsoft 官方 Web 安装程序而不是离线安装包。缺少 .NET 的静默安装也可能弹出 UAC 确认。若环境无法联网、无法提升权限或下载被阻止，需要按提示手动安装。
+- 支持范围目标为 Windows 7 SP1 / 8.1 / 10 / 11；Windows XP、Vista 和 Windows 8.0 不在支持范围。Windows 7 SP1 需要 SHA-2 支持更新和 .NET 4.8，自动安装可能受系统更新状态影响；当前构建环境没有 Windows 7 实机，兼容性通过清单、API 审查、Windows 7 兼容模式自测和低分辨率布局检查验证。
+- 主窗口最小 900 × 500；在 800 × 600 或更高缩放比例下仍可能较拥挤，建议至少 1024 × 768 或等效逻辑分辨率。
+- 新形状沿用 OOXML 预设的默认调整值；从 PowerPoint / WPS 导入带有非默认 adjustment handle 的同类形状时，轻PPT按默认比例显示并在保存时使用默认值。
+- 目前只有简体中文和 English 两种界面语言；系统语言检测只区分中文系统和其他系统。切换语言需要保存当前文稿并重启轻PPT，不支持无重启切换；用户文稿内容不会被翻译。Windows 标准对话框的按钮、系统错误文本等仍可能显示为操作系统语言。
+- 主程序和安装包均未数字签名；SmartScreen 可能提示未知发布者。
+- 运行轻PPT需要 .NET Framework 4.8；安装包会在缺失时自动安装，但安装器自身需要系统至少具备 .NET Framework 4.x 才能启动。Windows 7 SP1 / 8.1 需要预装或手动安装 .NET Framework 4.8；完全没有 .NET Framework 4.x 的精简系统需要预先安装 .NET Framework 4.8 或先安装 4.x。
 
 ## 验证与许可备注
 
