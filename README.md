@@ -1,4 +1,4 @@
-# 轻PPT 2.3 · 轻量演示文稿编辑器
+# 轻PPT 2.3 · 轻量演示文稿编辑器（已更新v2.4.1https://github.com/cxyu222/Light-PPTv2.4.1.git)
 
 ![轻PPT 主界面](docs/screenshot-main.png)
 
